@@ -1,0 +1,582 @@
+/* Global */
+:root{
+  --bg:#f4f6fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --ink:#111827;
+  --blue:#2563eb;
+  --blue-2:#4f46e5;
+  --green:#16a34a;
+  --red:#e11d48;
+  --border:#e5e7eb;
+  --shadow:0 4px 14px rgba(0,0,0,.08);
+  --sidebar-width-expanded: 280px;
+  --sidebar-width-collapsed: 80px;
+}
+*{box-sizing:border-box}
+html,body{height:100%; overflow-x: hidden;} /* Mencegah scroll di level body */
+body{margin:0; font-family:'Poppins',sans-serif; background:
+radial-gradient(#E5E7EB 1.2px, transparent 1.2px) 0 0/22px 22px,
+var(--bg); color:var(--ink);
+  color:var(--ink);
+}
+#app{
+  display:grid; 
+  grid-template-columns: var(--sidebar-width-expanded) 1fr; 
+  min-height:100vh;
+  width: 100vw; /* Memastikan lebar app sesuai layar */
+  transition: grid-template-columns .3s ease;
+}
+
+/* Area Konten Utama */
+main#content {
+  overflow-x: auto; /* HANYA area ini yang akan scroll horizontal */
+  padding: 16px;
+}
+
+/* Sidebar */
+.sidebar{
+  background:#fff; 
+  border-right:1px solid var(--border); 
+  padding:14px; 
+  position:sticky; 
+  top:0; 
+  height:100vh;
+  width: var(--sidebar-width-expanded);
+  overflow-x: hidden;
+  transition: width .3s ease;
+  z-index: 10; /* Memastikan sidebar di atas konten saat scroll */
+}
+.sb-header h2{margin:.2rem 0 .6rem 0; display: flex; align-items: center; gap: 8px;}
+.small{font-size:.86rem; color:var(--muted)}
+.muted{color:var(--muted)}
+hr{border:none; border-top:1px solid var(--border); margin:12px 0}
+
+nav#menu .menu-item{
+  display:flex; 
+  align-items: center;
+  gap: 12px;
+  width:100%; 
+  text-align:left; 
+  background:#f3f4f6; 
+  border:1px solid var(--border); 
+  padding:.6rem .9rem; 
+  border-radius:10px; 
+  margin:.4rem 0; 
+  font-weight:600; 
+  cursor:pointer;
+  white-space: nowrap;
+}
+nav#menu .menu-item.active{background:#eef2ff; border-color:#c7d2fe; color:#1f2937}
+nav#menu .menu-item .icon { font-size: 1.2rem; }
+
+.btn{border:1px solid #6c757d; border-radius:10px; padding:.6rem .9rem; font-weight:600; cursor:pointer; background:#fff;}
+.btn.primary{background:linear-gradient(135deg,#3498db,#2980b9); color:#fff; border:none;}
+.btn.secondary{background:#f3f4f6;}
+.btn.success{background:#e6f4ea; border-color:#93d1a3}
+.btn.warn{background:#fff7d6; border-color:#ffcf00}
+.btn.danger{background:#fde2e1; border-color:#e7a19d}
+.btn.full{width:100%}
+#logoutBtn { display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+.input, select, textarea{width:100%; padding:.4rem .6rem; border:1px solid var(--border); border-radius:10px; background:#fff; font-family:inherit}
+label{font-size:.875rem; color:#374151; margin-bottom:.2rem; display:block}
+.row{display:grid; grid-template-columns:repeat(12,1fr); gap:12px}
+.card{background:var(--card); border-radius:14px; padding:16px; box-shadow:var(--shadow); margin-bottom:14px}
+.main-header{background:linear-gradient(135deg,#3498db,#2980b9); padding:14px 16px; border-radius:14px; color:#fff; margin-bottom:14px}
+.center{text-align:center}
+
+/* MODIFIED: Make all subtitles in main headers white and readable */
+.main-header .small {
+    color: rgba(255, 255, 255, 0.95);
+    margin-top: 2px;
+}
+
+/* Calendar */
+.cal-wrap{padding:14px; background:#fff; border-radius:14px; box-shadow:var(--shadow)}
+ .cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:16px}
+.cal-head{text-align:center; font-weight:600; color:#374151; margin-bottom:.25rem}
+.cal-cell{
+  border:3px solid var(--red);
+  border-radius:12px;
+  padding:12px;
+  min-height:120px;
+  background:#ffe2e6;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  position:relative;
+}
+.cal-cell.ok{border-color:var(--green); background:#dcfce7}
+.cal-cell.today{box-shadow:inset 0 0 0 3px var(--blue)}
+.cal-num{background:#f3f4f6; border-radius:8px; padding:.1rem .45rem; display:inline-block; font-weight:600}
+.cal-cell .labels{position:absolute; left:.55rem; bottom:.45rem; line-height:1.1}
+.legend{display:flex; gap:12px; align-items:center}
+.dot{width:10px;height:10px;border-radius:99px;display:inline-block}
+.dot.green{background:var(--green)} .dot.red{background:var(--red)} .dot.blue{background:var(--blue)}
+
+/* Spasi vertikal antar baris kalender (week rows) */
+#calBody .cal-grid + .cal-grid,
+#vCalBody .cal-grid + .cal-grid {
+  margin-top: 16px;  /* ubah angkanya bila ingin lebih renggang */
+}
+
+/* Tables */
+.table{width:100%; border-collapse:collapse; font-size:.95rem}
+.table th{background:linear-gradient(180deg,#f8fafc,#eef2f7); color:#111827; padding:.6rem .75rem; border-top:1px solid var(--border); border-bottom:1px solid var(--border)}
+.table th:first-child{border-top-left-radius:12px}
+.table th:last-child{border-top-right-radius:12px}
+.table td{padding:.55rem .75rem; border-bottom:1px solid #f0f2f5}
+.table tr:nth-child(even) td{background:#fbfbfd}
+.table tr:nth-child(odd) td{background:#ffffff}
+.badge{display:inline-block; background:#eef2ff; border:1px solid var(--border); padding:.15rem .55rem; border-radius:10px; font-variant-numeric: tabular-nums}
+
+/* Rekap complex header & cells */
+.rekap thead tr.top th {
+  border: 1px solid #000;
+  vertical-align: middle;
+}
+.rekap th, .rekap td {
+  border: 1px solid #000;
+  text-align: center;
+  vertical-align: middle;
+}
+.rekap .acc { background: #90ee90; }
+.rekap .rej { background: #ff4d4d; }
+
+/* Blue detail table */
+.detail-head, .detail-row{display:grid; grid-template-columns:.6fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr .9fr .6fr; gap:.4rem; align-items:center}
+.detail-head{font-weight:600; background:#eef5ff; color:#1f2937; border:1px solid #dbeafe; border-top-left-radius:12px; border-top-right-radius:12px; padding:.55rem .7rem}
+.detail-row{border:1px solid #dbeafe; border-top:none; padding:.45rem .7rem}
+.chk{display:flex; justify-content:center}
+
+/* Toast */
+.toast{position:fixed; right:16px; bottom:16px; padding:10px 14px; background:#111827; color:#fff; border-radius:10px; opacity:0; transform:translateY(10px); transition:all .25s ease; pointer-events:none}
+.toast.show{opacity:1; transform:translateY(0)}
+
+/* MODIFIED: Login Styling */
+.login-wrap {
+    padding: 24px;
+}
+.login-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+@media (max-width: 900px){
+  #app{grid-template-columns:1fr}
+  .sidebar{position:relative; height:auto}
+}
+
+.cal-cell .btn.secondary{background:#fff; border:2px solid var(--blue); color:var(--blue);}
+
+/* ===== Buat Order Baru (sectioned) ===== */
+.form-section{
+  background:#f9fafb;
+  border-radius:14px;
+  padding:12px;
+  box-shadow:inset 0 0 0 1px var(--border);
+  margin-bottom:10px;
+}
+.section-title{
+  font-weight:700;
+  margin:0 0 10px 0;
+  color:#1f2937;
+}
+.form-grid{display:grid; grid-template-columns:repeat(12,1fr); gap:10px}
+
+/* MODIFIED: Restored a proper 12-column grid system */
+.form-grid .span-3{grid-column:span 3}   /* For 4 items per row */
+.form-grid .span-4{grid-column:span 4}   /* For 3 items per row */
+.form-grid .span-6{grid-column:span 6}   /* For 2 items per row */
+.form-grid .span-12{grid-column:span 12} /* For 1 item per row */
+
+/* Green full-width CTA */
+.btn.cta{
+  background:#16a34a;
+  color:#fff;
+  border:1px solid #0f8a2a;
+  font-weight:700;
+  width:100%;
+}
+.btn.cta:hover{filter:brightness(.95)}
+
+/* ===== MODIFIED: Login-only layout: Fullscreen centered ===== */
+body.login-only #app {
+    grid-template-columns: 1fr;
+}
+body.login-only .sidebar {
+    display: none;
+}
+body.login-only #content {
+    display: flex;
+    flex-direction: column; /* Stack header and form vertically */
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    margin: 0;
+    max-width: 100%;
+}
+
+/* NEW: Container for the entire login box */
+.login-container {
+    max-width: 480px;
+    width: 100%;
+    box-shadow: 0 10px 25px rgba(0,0,0,.1);
+    border-radius: 14px;
+    overflow: hidden; /* Important for child border-radius */
+}
+
+/* MODIFIED: Login header is now bigger and part of the container */
+body.login-only .main-header {
+    margin-bottom: 0;
+    border-radius: 0; /* Let parent handle rounding */
+    text-align: center;
+    padding: 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+body.login-only .main-header h2 {
+    font-size: 1.6rem;
+    justify-content: center;
+}
+
+/* MODIFIED: Login card is now connected to the header */
+body.login-only .login-wrap.card {
+    border-radius: 0;
+    margin-bottom: 0;
+    box-shadow: none; /* Shadow is on the parent now */
+}
+
+/* === Sidebar show/hide toggle button === */
+.sidebar-toggle{
+  position:fixed;
+  top:12px;
+  left:12px;
+  width:36px;
+  height:36px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:#fff;
+  box-shadow:var(--shadow);
+  font-weight:700;
+  cursor:pointer;
+  z-index:1000;
+}
+/* Hide toggle on login screen */
+body.login-only .sidebar-toggle{ display:none; }
+
+/* ===============================================================
+    NEW: Icon-Only Collapsed Sidebar Logic
+   =============================================================== */
+body.sidebar-collapsed #app {
+  grid-template-columns: var(--sidebar-width-collapsed) 1fr;
+}
+body.sidebar-collapsed .sidebar {
+  width: var(--sidebar-width-collapsed);
+  padding-left: 8px;
+  padding-right: 8px;
+}
+/* Hide all text spans when collapsed */
+body.sidebar-collapsed .text {
+  display: none;
+}
+/* Center menu items and header icon when collapsed */
+body.sidebar-collapsed .sb-header h2,
+body.sidebar-collapsed nav#menu .menu-item {
+  justify-content: center;
+  padding-left: .6rem;
+  padding-right: .6rem;
+}
+
+
+/* === Responsive Rekap table: wrapper handles scroll === */
+.rekap-wrap { 
+  overflow-x: auto; 
+  -webkit-overflow-scrolling: touch;
+}
+.table.rekap {
+  table-layout: auto;
+  border-spacing: 0;
+}
+.table.rekap th, .table.rekap td { 
+  white-space: nowrap; 
+}
+#rekapTable th,
+#rekapTable td {
+  font-size: 11px;
+  padding: 4px 5px;
+}
+#rekapTable td[rowspan] {
+    vertical-align: middle;
+}
+#rekapTable .btn {
+    padding: 4px 8px;
+    font-size: 11px;
+    width: 60px;
+    box-sizing: border-box;
+}
+.table.rekap input[type="file"]{ max-width:140px; width:100%; }
+
+
+/* === Screenshot-accurate calendar header pills === */
+.cal-head{
+  text-transform: uppercase;
+  letter-spacing:.6px;
+  font-size:.85rem;
+  background: #ffffff;
+  border:2px dotted #6aa9ff;
+  border-radius:999px;
+  padding:.35rem .8rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:.45rem;
+  box-shadow: 0 2px 0 rgba(0,0,0,.04);
+}
+
+/* === Light blue calendar cards like screenshot === */
+.cal-cell{
+  border:0px solid #5fb4ff !important;
+  border-radius:15px;
+  padding:12px;
+  min-height:120px;
+  background: linear-gradient(180deg,#dff7ff,#c8efff);
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  position:relative;
+  box-shadow: var(--shadow);
+}
+.cal-cell.ok{ background: linear-gradient(180deg,#dff7ff,#c8efff) }
+.cal-cell.today{ box-shadow: inset 0 0 0 0 transparent }
+.cal-cell.selected{ box-shadow: 0 0 0 3px #3b82f6 }
+
+/* Big day number on the center */
+.cal-num{
+  position:absolute;
+  top:0px;
+  left:110px;
+  font-size:28px;
+  font-weight:700;
+  background:transparent;
+  padding:0;
+  color:#0f172a;
+}
+
+/* Two-line labels "20ft = x" & "40ft/HC = y" left aligned */
+.cal-cell .labels{
+  position:absolute;
+  left:16px;
+  bottom:54px;
+  text-align:left;
+  font-size:.9rem;
+  line-height:1.05;
+  color:#0f172a;
+}
+
+/* Button "Pilih" pill, dark blue border like screenshot */
+.btn.pick{
+  align-self:center;
+  width:100%;
+  border-radius:999px;
+  border:0px solid #1e56a3;
+  background: linear-gradient(180deg,#3498db,#1f6fb2);
+  color:#fff;
+  font-weight:700;
+}
+.btn.pick:hover{ filter:brightness(.95) }
+
+
+/* Data Outstanding - file manager & preview */
+#outstandingPreviewContainer .table-wrap {
+    overflow-x: auto;
+}
+.file-row{
+  display:flex; align-items:center; justify-content:space-between;
+  border:1px solid var(--border); background:var(--card);
+  padding:12px 14px; border-radius:12px; margin-bottom:10px; gap:12px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03);
+}
+.file-main{ display:flex; flex-direction:column; gap:4px; }
+.file-actions{ display:flex; gap:8px; }
+.empty{ padding:18px; border:1px dashed var(--border); border-radius:12px; background: #fff; color:#777; }
+
+
+/* === Modal (Popup) === */
+.modal{ position:fixed; inset:0; display:none; }
+.modal.show{ display:block; }
+.modal-backdrop{ position:absolute; inset:0; background:rgba(0,0,0,.35); }
+.modal-dialog{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:min(820px, 92vw); background:#fff; border-radius:16px;
+  box-shadow: var(--shadow); padding:0; overflow:hidden;
+}
+.modal-header{ display:flex; align-items:center; justify-content:space-between;
+  padding:12px 14px; background:linear-gradient(135deg,#3498db,#2980b9); color:#fff; }
+.modal-body{ padding:14px; max-height:70vh; overflow:auto; }
+
+
+/* === Vendor Orderan: small number inputs inside table === */
+.input.tiny{
+  max-width:64px;
+  text-align:center;
+  padding:.25rem .4rem;
+  border-radius:8px;
+}
+
+
+/* === Dashboard status cards === */
+.stat-card{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 14px;
+  text-align: center;
+}
+.stat-num{ font-size: 28px; font-weight: 800; line-height: 1; }
+.stat-label{ margin-top: 6px; font-size: .9rem; color: var(--muted); font-weight: 600; }
+
+/* Performa Vendor kecil */
+.small-table{ font-size: .8rem; }
+.small-table th, .small-table td{ padding: 4px 6px; }
+.perf-small{ font-weight: 600; color: #2563eb; }
+
+/* Styling for the Report Table */
+.report-table {
+  border-collapse: collapse;
+  font-size: 11px;
+  table-layout: auto;
+  width: 100%;
+}
+.report-table th,
+.report-table td {
+  border: 2px solid #d1d5db; /* Garis lebih tebal */
+  padding: 6px 8px;
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap; /* Memastikan tabel bisa scroll horizontal */
+}
+.report-table thead th {
+  background: #f3f4f6;
+  font-weight: 600;
+  color: var(--ink);
+}
+.report-table tbody td {
+  background: var(--card);
+}
+.report-table tbody .acc {
+  background: #e6f4ea;
+  font-weight: 600;
+  color: #166534;
+}
+
+/* ===== AESTHETIC & COMPACT REFINEMENTS ===== */
+
+/* 1. Make EMKL Availability table more compact */
+#emkl-availability-card .table {
+  font-size: 0.9rem; /* Smaller font in this table */
+}
+#emkl-availability-card .table th, 
+#emkl-availability-card .table td {
+  padding: 0.4rem 0.6rem; /* Tighter padding */
+  text-align: center;
+}
+#emkl-availability-card .table th:first-child,
+#emkl-availability-card .table td:first-child {
+  text-align: left; /* Align vendor name to the left */
+}
+#emkl-availability-card .btn {
+  padding: 0.3rem 0.8rem; /* Smaller button */
+  font-size: 0.85rem;
+}
+
+/* 2. Make "Buat Order Baru" form more compact */
+.form-section label {
+  font-size: 0.8rem;   /* Smaller label font */
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 4px;
+}
+.form-section .input, 
+.form-section select, 
+.form-section textarea {
+  font-size: 0.9rem; /* Smaller font in fields */
+  padding: 0.5rem 0.7rem; /* Adjust field padding */
+}
+.form-section {
+  padding: 14px; /* Slightly more padding inside sections */
+}
+.section-title {
+  font-size: 1rem; /* Slightly smaller section title */
+}
+
+/* === Submenu / Nested Menu Styles === */
+.menu-item.is-parent {
+  position: relative;
+}
+
+.menu-item .arrow {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.8em;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+}
+
+body.sidebar-collapsed .menu-item .arrow {
+  display: none; /* Hide arrow in collapsed mode */
+}
+
+.menu-item.parent-active {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+}
+
+.submenu-container {
+  padding-left: 20px;
+  border-left: 3px solid #e0e7ff;
+  margin-left: 15px;
+  overflow: hidden;
+}
+
+.submenu-item {
+  background: #f9fafb !important;
+  width: calc(100% - 5px);
+  margin-left: 5px;
+}
+
+.submenu-item.active {
+  background: #e0e7ff !important;
+  border-color: #a5b4fc !important;
+  font-weight: 700 !important;
+  color: #3730a3 !important;
+}
+
+body.sidebar-collapsed .submenu-container {
+    display: none; /* Hide submenus completely when sidebar is icon-only */
+}
+
+/* ===== PENGECILAN TABEL VENDOR ORDERAN ===== */
+
+/* 1. Mengecilkan font dan padding di seluruh sel tabel */
+#vendor-orderan-card .table.rekap {
+  font-size: 0.8rem; /* Ukuran font lebih kecil */
+}
+#vendor-orderan-card .table.rekap th,
+#vendor-orderan-card .table.rekap td {
+  padding: 5px 8px; /* Padding lebih rapat */
+  white-space: nowrap; /* Mencegah teks turun baris jika tidak perlu */
+}
+
+/* 2. Mengecilkan ukuran input angka (Accept/Reject) */
+#vendor-orderan-card .input.tiny {
+  max-width: 50px;      /* Lebar input diperkecil */
+  padding: 4px;         /* Padding internal input dikurangi */
+  font-size: 0.8rem;    /* Font di dalam input disamakan */
+}
+
+/* 3. Mengecilkan tombol "Submit" */
+#vendor-orderan-card .btn {
+  padding: 4px 10px;    /* Tombol lebih pendek dan ramping */
+  font-size: 0.8rem;    /* Font tombol diperkecil */
+}
